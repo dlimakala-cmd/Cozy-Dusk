@@ -354,14 +354,29 @@
     }
 
     .play-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: none;
+      border: 1px solid rgba(255, 243, 248, 0.22);
       background: var(--accent);
       color: var(--accent-ink);
-      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.04);
+      filter: brightness(1.05);
+    }
+
+    .play-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      display: block;
     }
 
     .progress {
@@ -453,7 +468,11 @@
     </div>
 
     <div class="controls">
-      <button class="play-btn" id="togglePlay" type="button" onclick="togglePlay()">▶️</button>
+      <button class="play-btn" id="togglePlay" type="button" aria-label="Play or pause" onclick="togglePlay()">
+        <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5-11-6.5z" />
+        </svg>
+      </button>
       <div class="progress"><i id="nowBar"></i></div>
     </div>
 
@@ -523,6 +542,13 @@
     let playing = false;
     let progress = 24;
 
+    function renderPlayIcon() {
+      const icon = document.getElementById("playIcon");
+      icon.innerHTML = playing
+        ? '<path d="M6.5 5h4v14h-4zm7 0h4v14h-4z" />'
+        : '<path d="M8 5.5v13l11-6.5-11-6.5z" />';
+    }
+
     function renderQuickGrid() {
       const el = document.getElementById("quickGrid");
       const list = activeCat === "all" ? tracks : tracks.filter(t => t.cat === activeCat);
@@ -560,7 +586,7 @@
       document.getElementById("nowSub").textContent = current.playlist;
       document.getElementById("lyricsTitle").textContent = "Lyrics • " + current.title;
       document.getElementById("lyricsText").textContent = current.lyrics;
-      document.getElementById("togglePlay").textContent = playing ? "❚❚" : "▶️";
+      renderPlayIcon();
       document.getElementById("nowStatus").textContent = playing ? "Playing" : "Paused";
       document.getElementById("nowBar").style.width = progress + "%";
     }
