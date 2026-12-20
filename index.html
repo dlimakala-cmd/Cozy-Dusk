@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cozy Dusk — Soft Pink Music Player</title>
+  <title>Cozy Dusk — Music Player</title>
   <style>
     :root {
-      --bg: #171015;
-      --panel: #22161e;
-      --card: #2c1c27;
+      --bg: #120b10;
+      --surface: #1d1219;
+      --card: #281822;
+      --card-hover: #36202e;
       --text: #fff3f8;
       --muted: #cfa9bc;
       --accent: #f3a6c8;
       --accent-ink: #24101a;
-      --border: rgba(243, 166, 200, 0.18);
+      --border: rgba(243, 166, 200, 0.16);
     }
 
     * { box-sizing: border-box; }
@@ -21,60 +22,69 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top, #381c2c 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #3b1c2e 0%, var(--bg) 58%);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       display: flex;
       justify-content: center;
-      padding: 18px 12px 110px;
+      padding: 16px 12px 134px;
     }
 
     .app {
       width: 100%;
       max-width: 440px;
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 16px;
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 28px;
+      padding: 16px 14px 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
 
-    .top-bar {
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .brand {
+    .greeting {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 16px;
-      white-space: nowrap;
+      gap: 10px;
     }
 
-    .dot {
-      width: 10px;
-      height: 10px;
+    .avatar {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      background: linear-gradient(135deg, #f3a6c8, #9d4edd);
+      color: #1c0c15;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .greeting h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
     }
 
     .chips {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
     .chip {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 6px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 12px;
       cursor: pointer;
@@ -87,140 +97,150 @@
       font-weight: 700;
     }
 
-    .grid {
+    .quick-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .card {
-      position: relative;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      min-height: 82px;
-      display: flex;
-      align-items: flex-end;
-      padding: 10px;
-      text-align: left;
-      direction: ltr;
-      color: #fff;
-      cursor: pointer;
-      background-size: cover;
-      background-position: center;
-    }
-
-    .card::after {
-      content: "";
-      inset: 0;
-      position: absolute;
-      background: linear-gradient(180deg, rgba(23, 16, 21, 0.15) 0%, rgba(23, 16, 21, 0.88) 100%);
-    }
-
-    .card span {
-      position: relative;
-      z-index: 1;
-      font-weight: 700;
-      font-size: 13px;
-      line-height: 1.25;
-    }
-
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin: 0 0 10px;
-      text-align: left;
-      direction: ltr;
-    }
-
-    .tracks {
-      display: flex;
-      flex-direction: column;
       gap: 8px;
+      margin-bottom: 22px;
     }
 
-    .track {
+    .quick-card {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px;
-      border-radius: 14px;
+      gap: 9px;
+      padding: 0;
+      overflow: hidden;
+      height: 54px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--card);
-      border: 1px solid transparent;
+      color: var(--text);
       cursor: pointer;
       text-align: left;
-      direction: ltr;
-      color: var(--text);
-      width: 100%;
     }
 
-    .track.active {
+    .quick-card.active,
+    .quick-card:hover {
+      background: var(--card-hover);
       border-color: var(--accent);
-      background: #3a2232;
     }
 
-    .thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
+    .quick-thumb {
+      width: 54px;
+      height: 54px;
       flex-shrink: 0;
       background-size: cover;
       background-position: center;
     }
 
-    .meta {
-      flex: 1;
-      min-width: 0;
+    .quick-card span {
+      font-size: 12px;
+      font-weight: 700;
+      padding-right: 8px;
+      line-height: 1.2;
     }
 
-    .meta strong {
-      display: block;
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .section {
+      margin-bottom: 22px;
     }
 
-    .meta small {
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .section-head small {
       color: var(--muted);
       font-size: 11px;
     }
 
+    .shelf {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mix-card {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mix-art {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-size: cover;
+      background-position: center;
+      margin-bottom: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mix-card.active .mix-art {
+      outline: 2px solid var(--accent);
+    }
+
+    .mix-card strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mix-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.25;
+    }
+
     .mini-player {
       position: fixed;
-      bottom: 12px;
+      bottom: 64px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 24px);
       max-width: 416px;
-      background: #4a2339;
+      background: #472037;
       border: 1px solid rgba(255, 214, 233, 0.25);
-      border-radius: 18px;
-      padding: 10px 12px;
+      border-radius: 16px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       gap: 10px;
-      direction: ltr;
-      text-align: left;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
     }
 
-    .mini-thumb {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+    .mini-art {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      flex-shrink: 0;
       background-size: cover;
       background-position: center;
-      flex-shrink: 0;
     }
 
-    .mini-info {
+    .mini-meta {
       flex: 1;
       min-width: 0;
     }
 
-    .mini-info strong {
+    .mini-meta strong {
       display: block;
       font-size: 13px;
       white-space: nowrap;
@@ -228,154 +248,176 @@
       text-overflow: ellipsis;
     }
 
-    .mini-info small {
+    .mini-meta small {
       color: #ffdbe9;
       font-size: 11px;
     }
 
-    .play-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .bar {
+    .progress {
       width: 100%;
       height: 3px;
       background: rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
-    .bar > i {
+    .progress > i {
       display: block;
       height: 100%;
-      width: 0%;
+      width: 22%;
       background: #fff;
       transition: width 0.25s linear;
+    }
+
+    .play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: rgba(20, 12, 18, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 0 10px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
     }
   </style>
 </head>
 <body>
   <main class="app">
-    <header class="top-bar">
-      <div class="brand"><span class="dot"></span> Cozy Dusk</div>
-      <div class="chips" id="filters">
-        <button class="chip active" data-cat="all">All</button>
-        <button class="chip" data-cat="chill">Chill</button>
-        <button class="chip" data-cat="mood">Mood</button>
-        <button class="chip" data-cat="pink">Girly Pink</button>
+    <header class="header">
+      <div class="greeting">
+        <div class="avatar">C</div>
+        <h1>Cozy Dusk</h1>
       </div>
     </header>
 
-    <section class="grid" id="grid"></section>
+    <div class="chips" id="filters">
+      <button class="chip active" type="button" data-cat="all">All</button>
+      <button class="chip" type="button" data-cat="chill">Chill</button>
+      <button class="chip" type="button" data-cat="mood">Mood</button>
+      <button class="chip" type="button" data-cat="pink">Girly Pink</button>
+    </div>
 
-    <h2 class="section-title">Played recently</h2>
-    <section class="tracks" id="tracks"></section>
+    <section class="quick-grid" id="quickGrid"></section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Made For You</h2>
+        <small>Curated mixes</small>
+      </div>
+      <div class="shelf" id="madeForYou"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Trending Now</h2>
+        <small>Evening picks</small>
+      </div>
+      <div class="shelf" id="trendingNow"></div>
+    </section>
   </main>
 
   <div class="mini-player">
-    <div class="mini-thumb" id="nowThumb"></div>
-    <div class="mini-info">
+    <div class="mini-art" id="nowArt"></div>
+    <div class="mini-meta">
       <strong id="nowTitle">Soft Girl Vibes</strong>
-      <small id="nowSub">Girly Pink • Ready to play</small>
-      <div class="bar"><i id="nowBar"></i></div>
+      <small id="nowSub">Girly Pink • Ready</small>
+      <div class="progress"><i id="nowBar"></i></div>
     </div>
-    <button class="play-btn" id="togglePlay" aria-label="Play or pause">▶️</button>
+    <button class="play-btn" id="togglePlay" type="button" aria-label="Play or pause">▶️</button>
   </div>
 
+  <nav class="bottom-nav">
+    <button class="nav-btn active" type="button" data-nav="home">Home</button>
+    <button class="nav-btn" type="button" data-nav="search">Search</button>
+    <button class="nav-btn" type="button" data-nav="library">Your Library</button>
+  </nav>
+
   <script>
-    const items = [
-      {
-        id: 1,
-        title: "Soft Girl Vibes",
-        sub: "Girly Pink • Cozy Dusk Mix",
-        cat: "pink",
-        bg: "linear-gradient(135deg, #ff9ec7, #6d2b4e)",
-        freq: 220
-      },
-      {
-        id: 2,
-        title: "Pink Mood",
-        sub: "Mood • Golden hour dusk",
-        cat: "mood",
-        bg: "linear-gradient(135deg, #9d6b99, #2b193d)",
-        freq: 196
-      },
-      {
-        id: 3,
-        title: "Chill Night",
-        sub: "Chill • Herbal tea & journal",
-        cat: "chill",
-        bg: "linear-gradient(135deg, #5d7fa3, #232238)",
-        freq: 174.61
-      },
-      {
-        id: 4,
-        title: "Rainy Love",
-        sub: "Chill • Window reflections",
-        cat: "chill",
-        bg: "linear-gradient(135deg, #8896ab, #2a2438)",
-        freq: 164.81
-      },
-      {
-        id: 5,
-        title: "Pretty Girl Energy",
-        sub: "Girly Pink • Design & glow",
-        cat: "pink",
-        bg: "linear-gradient(135deg, #f3a6c8, #7b2e58)",
-        freq: 246.94
-      },
-      {
-        id: 6,
-        title: "Dusk Notes",
-        sub: "Mood • Late-evening calm",
-        cat: "mood",
-        bg: "linear-gradient(135deg, #c77dff, #3c1642)",
-        freq: 207.65
-      }
+    const catalog = [
+      { id: 1, title: "Soft Girl Vibes", sub: "Girly Pink • Velvet dusk", cat: "pink", art: "linear-gradient(135deg, #ff9ec7, #6d2b4e)", freq: 220 },
+      { id: 2, title: "Pink Mood", sub: "Mood • Rose twilight", cat: "mood", art: "linear-gradient(135deg, #e5989b, #4a1c40)", freq: 196 },
+      { id: 3, title: "Chill Night", sub: "Chill • Tea & journal", cat: "chill", art: "linear-gradient(135deg, #748cab, #221d38)", freq: 174.61 },
+      { id: 4, title: "Rainy Love", sub: "Chill • Window mist", cat: "chill", art: "linear-gradient(135deg, #9aa5b1, #2b233a)", freq: 164.81 },
+      { id: 5, title: "Pretty Energy", sub: "Girly Pink • Glossy glow", cat: "pink", art: "linear-gradient(135deg, #f3a6c8, #7b2e58)", freq: 246.94 },
+      { id: 6, title: "Dusk Notes", sub: "Mood • Late calm", cat: "mood", art: "linear-gradient(135deg, #c77dff, #3c1642)", freq: 207.65 }
     ];
 
-    const gridEl = document.getElementById("grid");
-    const tracksEl = document.getElementById("tracks");
-    const nowThumb = document.getElementById("nowThumb");
+    const madeForYou = [
+      { id: 1, title: "Daily Mix 1", sub: "Soft Girl, Glossy & more", cat: "pink", art: "linear-gradient(160deg, #ff8fab, #3d162c)", freq: 220 },
+      { id: 2, title: "Daily Mix 2", sub: "Pink Mood, Dusk Notes", cat: "mood", art: "linear-gradient(160deg, #b56576, #27132e)", freq: 196 },
+      { id: 3, title: "Discover Dusk", sub: "Your weekly cozy mix", cat: "chill", art: "linear-gradient(160deg, #6d597a, #1d1a31)", freq: 174.61 }
+    ];
+
+    const trendingNow = [
+      { id: 4, title: "Foggy Pines", sub: "Rainy cabin loops", cat: "chill", art: "linear-gradient(160deg, #8d99ae, #231f30)", freq: 164.81 },
+      { id: 5, title: "Velvet Ribbon", sub: "Sweet pink synth", cat: "pink", art: "linear-gradient(160deg, #f4acb7, #591c3b)", freq: 246.94 },
+      { id: 6, title: "Midnight Tea", sub: "Quiet study glow", cat: "mood", art: "linear-gradient(160deg, #9d4edd, #240046)", freq: 207.65 }
+    ];
+
+    const allTracks = [...catalog, ...madeForYou, ...trendingNow];
+
+    let activeCat = "all";
+    let current = catalog[0];
+    let playing = false;
+    let progress = 22;
+    let audioCtx = null;
+    let osc = null;
+
+    const quickGrid = document.getElementById("quickGrid");
+    const madeEl = document.getElementById("madeForYou");
+    const trendEl = document.getElementById("trendingNow");
+    const nowArt = document.getElementById("nowArt");
     const nowTitle = document.getElementById("nowTitle");
     const nowSub = document.getElementById("nowSub");
     const nowBar = document.getElementById("nowBar");
     const toggleBtn = document.getElementById("togglePlay");
 
-    let activeCat = "all";
-    let current = items[0];
-    let playing = false;
-    let progress = 18;
-    let audioCtx = null;
-    let osc = null;
-    let gain = null;
-
-    function startTone(freq) {
-      stopTone();
+    function startAudio(freq) {
+      stopAudio();
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       audioCtx = new Ctx();
       osc = audioCtx.createOscillator();
-      gain = audioCtx.createGain();
+      const gain = audioCtx.createGain();
       osc.type = "sine";
       osc.frequency.value = freq;
-      gain.gain.value = 0.03;
+      gain.gain.value = 0.025;
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
     }
 
-    function stopTone() {
+    function stopAudio() {
       if (osc) {
         try { osc.stop(); osc.disconnect(); } catch (_) {}
         osc = null;
@@ -386,50 +428,54 @@
       }
     }
 
-    function render() {
-      const filtered = activeCat === "all" ? items : items.filter(i => i.cat === activeCat);
+    function byCat(list) {
+      return activeCat === "all" ? list : list.filter(x => x.cat === activeCat);
+    }
 
-      gridEl.innerHTML = filtered.map(item => `
-        <button class="card" style="background:${item.bg}" onclick="selectItem(${item.id}, true)">
+    function render() {
+      const quickItems = byCat(catalog);
+      quickGrid.innerHTML = quickItems.map(item => `
+        <button class="quick-card ${item.title === current.title ? "active" : ""}" type="button" onclick="pickTrack('${item.title}')">
+          <div class="quick-thumb" style="background:${item.art}"></div>
           <span>${item.title}</span>
         </button>
       `).join("");
 
-      tracksEl.innerHTML = items.map(item => `
-        <button class="track ${item.id === current.id ? "active" : ""}" onclick="selectItem(${item.id}, true)">
-          <div class="thumb" style="background:${item.bg}"></div>
-          <div class="meta">
+      const renderShelf = (target, list) => {
+        const items = byCat(list);
+        target.innerHTML = items.map(item => `
+          <button class="mix-card ${item.title === current.title ? "active" : ""}" type="button" onclick="pickTrack('${item.title}')">
+            <div class="mix-art" style="background:${item.art}"></div>
             <strong>${item.title}</strong>
             <small>${item.sub}</small>
-          </div>
-        </button>
-      `).join("");
+          </button>
+        `).join("");
+      };
 
-      nowThumb.style.background = current.bg;
+      renderShelf(madeEl, madeForYou);
+      renderShelf(trendEl, trendingNow);
+
+      nowArt.style.background = current.art;
       nowTitle.textContent = current.title;
       nowSub.textContent = ${current.sub} • ${playing ? "Playing" : "Paused"};
+      nowBar.style.width = progress + "%";
       toggleBtn.textContent = playing ? "❚❚" : "▶️";
     }
 
-    window.selectItem = function(id, autoPlay) {
-      const found = items.find(i => i.id === id);
+    window.pickTrack = function(title) {
+      const found = allTracks.find(t => t.title === title);
       if (!found) return;
       current = found;
-      progress = 12;
-      if (autoPlay) {
-        playing = true;
-        startTone(current.freq);
-      }
+      progress = 14;
+      playing = true;
+      startAudio(current.freq);
       render();
     };
 
     toggleBtn.addEventListener("click", () => {
       playing = !playing;
-      if (playing) {
-        startTone(current.freq);
-      } else {
-        stopTone();
-      }
+      if (playing) startAudio(current.freq);
+      else stopAudio();
       render();
     });
 
@@ -439,6 +485,13 @@
         btn.classList.add("active");
         activeCat = btn.dataset.cat;
         render();
+      });
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
       });
     });
 
