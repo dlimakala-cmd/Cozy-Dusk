@@ -1,255 +1,454 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>روز إف إم — مشغّل كوزي وردي</title>
+  <title>Cozy Dusk — Soft Pink Music Player</title>
   <style>
     :root {
-      --bg: #21141b;
-      --panel: #311e28;
-      --panel-soft: #3d2632;
-      --text: #fdf4f7;
-      --muted: #d6b6c4;
+      --bg: #171015;
+      --panel: #22161e;
+      --card: #2c1c27;
+      --text: #fff3f8;
+      --muted: #cfa9bc;
       --accent: #f3a6c8;
-      --accent-ink: #25121b;
+      --accent-ink: #24101a;
+      --border: rgba(243, 166, 200, 0.18);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #3a202e, var(--bg) 60%);
-      color: var(--text);
       min-height: 100vh;
-      display: grid;
-      grid-template-rows: 1fr auto;
+      background: radial-gradient(circle at top, #381c2c 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 18px 12px 110px;
     }
+
     .app {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 16px;
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 26px;
       padding: 16px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
     }
-    .sidebar, .main, .player {
-      background: rgba(49, 30, 40, 0.92);
-      border: 1px solid rgba(243, 166, 200, 0.16);
-      border-radius: 20px;
-      padding: 18px;
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
     }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .filter-btn {
-      background: var(--panel-soft);
-      color: var(--text);
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 13px;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .filter-btn.active {
-      border-color: var(--accent);
-      background: rgba(243, 166, 200, 0.2);
-    }
-    .track-btn {
-      width: 100%;
-      text-align: right;
-      background: transparent;
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
-    }
-    .track-btn span.tag {
-      font-size: 11px;
-      color: var(--accent);
-      background: rgba(243, 166, 200, 0.12);
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-weight: 700;
+      font-size: 16px;
       white-space: nowrap;
     }
-    .track-btn.active {
-      border-color: var(--accent);
-      background: rgba(243, 166, 200, 0.14);
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
     }
-    .main {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 20px;
-      align-items: center;
-    }
-    .cover {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #f3a6c8, #9c5b7b 55%, #3d2230);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      color: var(--accent);
-      background: rgba(243, 166, 200, 0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .player {
-      margin: 0 16px 16px;
+
+    .chips {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    #playBtn {
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .chip.active {
       background: var(--accent);
       color: var(--accent-ink);
-      border: none;
-      border-radius: 999px;
-      padding: 9px 20px;
+      border-color: transparent;
       font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 82px;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+      text-align: left;
+      direction: ltr;
+      color: #fff;
       cursor: pointer;
-      font-family: inherit;
+      background-size: cover;
+      background-position: center;
     }
-    input[type="range"] {
+
+    .card::after {
+      content: "";
+      inset: 0;
+      position: absolute;
+      background: linear-gradient(180deg, rgba(23, 16, 21, 0.15) 0%, rgba(23, 16, 21, 0.88) 100%);
+    }
+
+    .card span {
+      position: relative;
+      z-index: 1;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .tracks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .track {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      direction: ltr;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .track.active {
+      border-color: var(--accent);
+      background: #3a2232;
+    }
+
+    .thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .meta {
       flex: 1;
-      accent-color: var(--accent);
+      min-width: 0;
     }
-    @media (max-width: 760px) {
-      .app, .main { grid-template-columns: 1fr; }
+
+    .meta strong {
+      display: block;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .meta small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .mini-player {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 416px;
+      background: #4a2339;
+      border: 1px solid rgba(255, 214, 233, 0.25);
+      border-radius: 18px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+      text-align: left;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+    }
+
+    .mini-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+    }
+
+    .mini-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mini-info strong {
+      display: block;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-info small {
+      color: #ffdbe9;
+      font-size: 11px;
+    }
+
+    .play-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .bar {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: #fff;
+      transition: width 0.25s linear;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar">
-      <div class="brand"><span>✿</span><span>روز إف إم</span></div>
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all">الكل</button>
-        <button class="filter-btn" data-filter="Chill">Chill</button>
-        <button class="filter-btn" data-filter="Mood">Mood</button>
-        <button class="filter-btn" data-filter="Girly Pink">Girly Pink</button>
+  <main class="app">
+    <header class="top-bar">
+      <div class="brand"><span class="dot"></span> Cozy Dusk</div>
+      <div class="chips" id="filters">
+        <button class="chip active" data-cat="all">All</button>
+        <button class="chip" data-cat="chill">Chill</button>
+        <button class="chip" data-cat="mood">Mood</button>
+        <button class="chip" data-cat="pink">Girly Pink</button>
       </div>
-      <div id="playlist"></div>
-    </aside>
+    </header>
 
-    <main class="main">
-      <div class="cover" id="cover"></div>
-      <div>
-        <span class="badge" id="categoryBadge">Girly Pink</span>
-        <h1 id="nowTitle" style="margin: 4px 0 8px;">ليلة وردية دافئة</h1>
-        <p id="nowDesc" style="margin: 0; color: var(--muted);">إيقاعات ناعمة مع شموع، شاي توت، وأجواء مريحة للكتابة.</p>
-      </div>
-    </main>
+    <section class="grid" id="grid"></section>
+
+    <h2 class="section-title">Played recently</h2>
+    <section class="tracks" id="tracks"></section>
+  </main>
+
+  <div class="mini-player">
+    <div class="mini-thumb" id="nowThumb"></div>
+    <div class="mini-info">
+      <strong id="nowTitle">Soft Girl Vibes</strong>
+      <small id="nowSub">Girly Pink • Ready to play</small>
+      <div class="bar"><i id="nowBar"></i></div>
+    </div>
+    <button class="play-btn" id="togglePlay" aria-label="Play or pause">▶️</button>
   </div>
 
-  <footer class="player">
-    <button id="playBtn">تشغيل</button>
-    <span id="timeLabel">0:00</span>
-    <input id="seek" type="range" min="0" max="180" value="0" />
-    <span>3:00</span>
-  </footer>
-
   <script>
-    const tracks = [
-      { title: "ليلة وردية دافئة", cat: "Girly Pink", desc: "إيقاعات ناعمة مع شموع، شاي توت، وأجواء مريحة للكتابة.", grad: "linear-gradient(145deg, #f7b6d2, #a85c82 58%, #3c2030)" },
-      { title: "مطر على النوافذ", cat: "Chill", desc: "لو-فاي هادئ جداً للتركيز والقراءة بلا ضجيج.", grad: "linear-gradient(145deg, #d7b4d9, #6f5a7e 60%, #2a2033)" },
-      { title: "منتصف الليل", cat: "Mood", desc: "أجواء عميقة وحالمة للتفكير وتدوين اليوميات.", grad: "linear-gradient(145deg, #e598b5, #6e3952 60%, #24131c)" },
-      { title: "صباح الماتشا والورد", cat: "Girly Pink", desc: "خفة صباحية مشرقة بنعومة كوزي.", grad: "linear-gradient(145deg, #ffd1e3, #c97a9b 60%, #4b2a39)" },
-      { title: "غرفة دافئة", cat: "Chill", desc: "نغمات بطيئة كأنك لافة بطانية في يوم بارد.", grad: "linear-gradient(145deg, #e8c3d1, #8b6073 60%, #322129)" }
+    const items = [
+      {
+        id: 1,
+        title: "Soft Girl Vibes",
+        sub: "Girly Pink • Cozy Dusk Mix",
+        cat: "pink",
+        bg: "linear-gradient(135deg, #ff9ec7, #6d2b4e)",
+        freq: 220
+      },
+      {
+        id: 2,
+        title: "Pink Mood",
+        sub: "Mood • Golden hour dusk",
+        cat: "mood",
+        bg: "linear-gradient(135deg, #9d6b99, #2b193d)",
+        freq: 196
+      },
+      {
+        id: 3,
+        title: "Chill Night",
+        sub: "Chill • Herbal tea & journal",
+        cat: "chill",
+        bg: "linear-gradient(135deg, #5d7fa3, #232238)",
+        freq: 174.61
+      },
+      {
+        id: 4,
+        title: "Rainy Love",
+        sub: "Chill • Window reflections",
+        cat: "chill",
+        bg: "linear-gradient(135deg, #8896ab, #2a2438)",
+        freq: 164.81
+      },
+      {
+        id: 5,
+        title: "Pretty Girl Energy",
+        sub: "Girly Pink • Design & glow",
+        cat: "pink",
+        bg: "linear-gradient(135deg, #f3a6c8, #7b2e58)",
+        freq: 246.94
+      },
+      {
+        id: 6,
+        title: "Dusk Notes",
+        sub: "Mood • Late-evening calm",
+        cat: "mood",
+        bg: "linear-gradient(135deg, #c77dff, #3c1642)",
+        freq: 207.65
+      }
     ];
 
-    const playlistEl = document.getElementById("playlist");
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const coverEl = document.getElementById("cover");
-    const badgeEl = document.getElementById("categoryBadge");
-    const titleEl = document.getElementById("nowTitle");
-    const descEl = document.getElementById("nowDesc");
-    const playBtn = document.getElementById("playBtn");
-    const seek = document.getElementById("seek");
-    const timeLabel = document.getElementById("timeLabel");
+    const gridEl = document.getElementById("grid");
+    const tracksEl = document.getElementById("tracks");
+    const nowThumb = document.getElementById("nowThumb");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowSub = document.getElementById("nowSub");
+    const nowBar = document.getElementById("nowBar");
+    const toggleBtn = document.getElementById("togglePlay");
 
-    let activeFilter = "all";
-    let currentTrack = tracks[0];
+    let activeCat = "all";
+    let current = items[0];
     let playing = false;
-    let timer = null;
+    let progress = 18;
+    let audioCtx = null;
+    let osc = null;
+    let gain = null;
 
-    function selectTrack(track) {
-      currentTrack = track;
-      coverEl.style.background = track.grad;
-      badgeEl.textContent = track.cat;
-      titleEl.textContent = track.title;
-      descEl.textContent = track.desc;
-      seek.value = 0;
-      updateTime();
-      renderList();
+    function startTone(freq) {
+      stopTone();
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = new Ctx();
+      osc = audioCtx.createOscillator();
+      gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.value = 0.03;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
     }
 
-    function renderList() {
-      playlistEl.innerHTML = "";
-      const list = activeFilter === "all" ? tracks : tracks.filter(t => t.cat === activeFilter);
-      list.forEach(track => {
-        const btn = document.createElement("button");
-        btn.className = "track-btn" + (track.title === currentTrack.title ? " active" : "");
-        btn.innerHTML = <span>${track.title}</span><span class="tag">${track.cat}</span>;
-        btn.addEventListener("click", () => selectTrack(track));
-        playlistEl.appendChild(btn);
-      });
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        renderList();
-      });
-    });
-
-    function updateTime() {
-      const s = Number(seek.value);
-      timeLabel.textContent = ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")};
-    }
-
-    playBtn.addEventListener("click", () => {
-      playing = !playing;
-      playBtn.textContent = playing ? "إيقاف" : "تشغيل";
-      clearInterval(timer);
-      if (playing) {
-        timer = setInterval(() => {
-          if (Number(seek.value) < Number(seek.max)) {
-            seek.value = Number(seek.value) + 1;
-            updateTime();
-          } else {
-            playing = false;
-            playBtn.textContent = "تشغيل";
-            clearInterval(timer);
-          }
-        }, 1000);
+    function stopTone() {
+      if (osc) {
+        try { osc.stop(); osc.disconnect(); } catch (_) {}
+        osc = null;
       }
+      if (audioCtx) {
+        try { audioCtx.close(); } catch (_) {}
+        audioCtx = null;
+      }
+    }
+
+    function render() {
+      const filtered = activeCat === "all" ? items : items.filter(i => i.cat === activeCat);
+
+      gridEl.innerHTML = filtered.map(item => `
+        <button class="card" style="background:${item.bg}" onclick="selectItem(${item.id}, true)">
+          <span>${item.title}</span>
+        </button>
+      `).join("");
+
+      tracksEl.innerHTML = items.map(item => `
+        <button class="track ${item.id === current.id ? "active" : ""}" onclick="selectItem(${item.id}, true)">
+          <div class="thumb" style="background:${item.bg}"></div>
+          <div class="meta">
+            <strong>${item.title}</strong>
+            <small>${item.sub}</small>
+          </div>
+        </button>
+      `).join("");
+
+      nowThumb.style.background = current.bg;
+      nowTitle.textContent = current.title;
+      nowSub.textContent = ${current.sub} • ${playing ? "Playing" : "Paused"};
+      toggleBtn.textContent = playing ? "❚❚" : "▶️";
+    }
+
+    window.selectItem = function(id, autoPlay) {
+      const found = items.find(i => i.id === id);
+      if (!found) return;
+      current = found;
+      progress = 12;
+      if (autoPlay) {
+        playing = true;
+        startTone(current.freq);
+      }
+      render();
+    };
+
+    toggleBtn.addEventListener("click", () => {
+      playing = !playing;
+      if (playing) {
+        startTone(current.freq);
+      } else {
+        stopTone();
+      }
+      render();
     });
 
-    seek.addEventListener("input", updateTime);
-    selectTrack(tracks[0]);
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    setInterval(() => {
+      if (!playing) return;
+      progress = (progress + 1) % 100;
+      nowBar.style.width = progress + "%";
+    }, 600);
+
+    render();
   </script>
 </body>
 </html>
