@@ -1,139 +1,255 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kala Colabs — Junior Software &amp; Visual Content Creator</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>روز إف إم — مشغّل كوزي وردي</title>
+  <style>
+    :root {
+      --bg: #21141b;
+      --panel: #311e28;
+      --panel-soft: #3d2632;
+      --text: #fdf4f7;
+      --muted: #d6b6c4;
+      --accent: #f3a6c8;
+      --accent-ink: #25121b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #3a202e, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 16px;
+      padding: 16px;
+    }
+    .sidebar, .main, .player {
+      background: rgba(49, 30, 40, 0.92);
+      border: 1px solid rgba(243, 166, 200, 0.16);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      background: var(--panel-soft);
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .filter-btn.active {
+      border-color: var(--accent);
+      background: rgba(243, 166, 200, 0.2);
+    }
+    .track-btn {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .track-btn span.tag {
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(243, 166, 200, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .track-btn.active {
+      border-color: var(--accent);
+      background: rgba(243, 166, 200, 0.14);
+    }
+    .main {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #f3a6c8, #9c5b7b 55%, #3d2230);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: var(--accent);
+      background: rgba(243, 166, 200, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .player {
+      margin: 0 16px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #playBtn {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+    @media (max-width: 760px) {
+      .app, .main { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-row">
-      <a class="brand" href="#top">Kala Colabs</a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Remote-Ready Portfolio</p>
-        <h1>Junior Software &amp; Visual Content Creator</h1>
-        <p class="lead">
-          Building clean, responsive web interfaces paired with visual storytelling,
-          brand design, and short-form video production.
-        </p>
-        <div class="cta-row">
-          <a class="btn primary" href="#projects">View Projects</a>
-          <a class="btn secondary" href="#contact">Get in Touch</a>
-        </div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span>✿</span><span>روز إف إم</span></div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="Chill">Chill</button>
+        <button class="filter-btn" data-filter="Mood">Mood</button>
+        <button class="filter-btn" data-filter="Girly Pink">Girly Pink</button>
       </div>
-    </section>
+      <div id="playlist"></div>
+    </aside>
 
-    <section id="projects" class="section">
-      <div class="container">
-        <h2>Featured Work</h2>
-        <div class="grid">
-          <article class="card">
-            <span class="tag">Web Development</span>
-            <h3>Energy Vision</h3>
-            <p>
-              Interactive eyewear store web experience showcasing frames and visual
-              presentation with responsive layout and clean navigation.
-            </p>
-            <a
-              class="text-link"
-              href="https://dlimakala-cmd.github.io/eyewear-store/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Live Demo -&gt;
-            </a>
-          </article>
-        <article>
-  <h3>Rabellia — Product Visual &amp; Motion Series</h3>
-  <p>
-    Created a multi-variant product visual and short motion series for Rabellia in Canva, adapting color palettes, botanical accents, and circular framing across different product editions while keeping brand consistency.
-  </p>
-  <a
-    class="text-link"
-    href="https://canva.link/2obwug8cu8r103s"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    View Visual Series -&gt;
-  </a>
-</article>  
-
-          <article class="card">
-            <span class="tag">Visual &amp; Content</span>
-            <h3>Brand &amp; Social Creatives</h3>
-            <p>
-              Promotional visuals, product mockups, and edited short-form videos
-              crafted for digital campaigns and social channels.
-            </p>
-            <a class="text-link" href="#contact">Request Portfolio Deck -&gt;</a>
-          </article>
-          <article class="card">
-        <span class="tag">Front-End &amp; Brand UI</span>
-        <h3>Verdant Brew</h3>
-        <p>
-          Responsive landing page for a botanical herbal infusion brand, built with clean HTML5 and CSS3 layout structure.
-        </p>
-        <a class="text-link" href="https://dlimakala-cmd.github.io/verdant-brew/" target="_blank" rel="noopener noreferrer">Open Live Demo &rarr;</a>
-      </article>
-        </div>
+    <main class="main">
+      <div class="cover" id="cover"></div>
+      <div>
+        <span class="badge" id="categoryBadge">Girly Pink</span>
+        <h1 id="nowTitle" style="margin: 4px 0 8px;">ليلة وردية دافئة</h1>
+        <p id="nowDesc" style="margin: 0; color: var(--muted);">إيقاعات ناعمة مع شموع، شاي توت، وأجواء مريحة للكتابة.</p>
       </div>
-    </section>
+    </main>
+  </div>
 
-    <section id="skills" class="section alt-bg">
-      <div class="container">
-        <h2>Core Stack &amp; Tools</h2>
-        <ul class="pill-list">
-          <li>HTML5</li>
-          <li>CSS3</li>
-          <li>Git &amp; GitHub</li>
-          <li>Responsive Design</li>
-          <li>Canva</li>
-          <li>CapCut</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="container contact-box">
-        <h2>Let’s Collaborate</h2>
-        <p>
-          Open to remote entry-level web development, front-end support, and
-          visual content opportunities.
-        </p>
-        <p class="links-line">
-          <a href="mailto:kalacolabs@gmail.com">Email Me</a>
-          ·
-          <a
-            href="https://www.linkedin.com/in/kala-colabs-0089a5452"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a>
-          .
-          <a
-            href="https://github.com/dlimakala-cmd"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub (@dlimakala-cmd)</a
-</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Kala Colabs. All rights reserved.</p>
-    </div>
+  <footer class="player">
+    <button id="playBtn">تشغيل</button>
+    <span id="timeLabel">0:00</span>
+    <input id="seek" type="range" min="0" max="180" value="0" />
+    <span>3:00</span>
   </footer>
+
+  <script>
+    const tracks = [
+      { title: "ليلة وردية دافئة", cat: "Girly Pink", desc: "إيقاعات ناعمة مع شموع، شاي توت، وأجواء مريحة للكتابة.", grad: "linear-gradient(145deg, #f7b6d2, #a85c82 58%, #3c2030)" },
+      { title: "مطر على النوافذ", cat: "Chill", desc: "لو-فاي هادئ جداً للتركيز والقراءة بلا ضجيج.", grad: "linear-gradient(145deg, #d7b4d9, #6f5a7e 60%, #2a2033)" },
+      { title: "منتصف الليل", cat: "Mood", desc: "أجواء عميقة وحالمة للتفكير وتدوين اليوميات.", grad: "linear-gradient(145deg, #e598b5, #6e3952 60%, #24131c)" },
+      { title: "صباح الماتشا والورد", cat: "Girly Pink", desc: "خفة صباحية مشرقة بنعومة كوزي.", grad: "linear-gradient(145deg, #ffd1e3, #c97a9b 60%, #4b2a39)" },
+      { title: "غرفة دافئة", cat: "Chill", desc: "نغمات بطيئة كأنك لافة بطانية في يوم بارد.", grad: "linear-gradient(145deg, #e8c3d1, #8b6073 60%, #322129)" }
+    ];
+
+    const playlistEl = document.getElementById("playlist");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const coverEl = document.getElementById("cover");
+    const badgeEl = document.getElementById("categoryBadge");
+    const titleEl = document.getElementById("nowTitle");
+    const descEl = document.getElementById("nowDesc");
+    const playBtn = document.getElementById("playBtn");
+    const seek = document.getElementById("seek");
+    const timeLabel = document.getElementById("timeLabel");
+
+    let activeFilter = "all";
+    let currentTrack = tracks[0];
+    let playing = false;
+    let timer = null;
+
+    function selectTrack(track) {
+      currentTrack = track;
+      coverEl.style.background = track.grad;
+      badgeEl.textContent = track.cat;
+      titleEl.textContent = track.title;
+      descEl.textContent = track.desc;
+      seek.value = 0;
+      updateTime();
+      renderList();
+    }
+
+    function renderList() {
+      playlistEl.innerHTML = "";
+      const list = activeFilter === "all" ? tracks : tracks.filter(t => t.cat === activeFilter);
+      list.forEach(track => {
+        const btn = document.createElement("button");
+        btn.className = "track-btn" + (track.title === currentTrack.title ? " active" : "");
+        btn.innerHTML = <span>${track.title}</span><span class="tag">${track.cat}</span>;
+        btn.addEventListener("click", () => selectTrack(track));
+        playlistEl.appendChild(btn);
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderList();
+      });
+    });
+
+    function updateTime() {
+      const s = Number(seek.value);
+      timeLabel.textContent = ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")};
+    }
+
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "إيقاف" : "تشغيل";
+      clearInterval(timer);
+      if (playing) {
+        timer = setInterval(() => {
+          if (Number(seek.value) < Number(seek.max)) {
+            seek.value = Number(seek.value) + 1;
+            updateTime();
+          } else {
+            playing = false;
+            playBtn.textContent = "تشغيل";
+            clearInterval(timer);
+          }
+        }, 1000);
+      }
+    });
+
+    seek.addEventListener("input", updateTime);
+    selectTrack(tracks[0]);
+  </script>
 </body>
 </html>
